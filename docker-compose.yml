@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  knowledge-sync-service-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - KAFKA_TOPIC=devopstrio.knowledge.cdc.events
+      - BATCH_INVALIDATION_SIZE=100
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
